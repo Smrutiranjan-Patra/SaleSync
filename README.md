@@ -4,6 +4,20 @@
 
 **Stack:** React 19 (Vite) · FastAPI · Python 3.12 · SQLAlchemy 2 · Alembic · MySQL 8.4 · Docker Compose
 
+## Live demo
+
+| | URL |
+|---|---|
+| **Web app** | https://devsalessync.netlify.app |
+| API documentation (Swagger) | https://salesync-api.onrender.com/docs |
+| API health check | https://salesync-api.onrender.com/api/health |
+
+Sign in with any of the [demo accounts](#demo-accounts), e.g. **manager@example.com / Manager@123**.
+
+- **Available until 15 January 2027** (00:00 IST); after that the site shows "This demo has ended".
+- **The first visit can take up to a minute.** The backend runs on Render's free plan and sleeps when idle.
+- **Emails are not delivered** in the live demo, because Render's free plan blocks outgoing email. Each attempt is still recorded in the app's **Email log**. Email works in the local Docker setup.
+
 > **Installing or testing the app? Start with [SETUP.md](SETUP.md).** It's a step-by-step guide covering prerequisites, one-command setup, demo logins, a 3-minute test walkthrough, start/stop commands and troubleshooting.
 >
 > **Putting it online?** See [DEPLOY.md](DEPLOY.md) for the frontend on Netlify, the API on Render, MySQL on Aiven and email through Gmail.
