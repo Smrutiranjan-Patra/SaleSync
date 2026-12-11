@@ -1,4 +1,4 @@
-# Deploying SaleSync (Netlify + Render + Aiven + Brevo)
+# Deploying SaleSync (Netlify + Render + Aiven + Gmail)
 
 This guide puts SaleSync online using free plans. Plan for about 45 minutes the first time.
 
@@ -12,7 +12,7 @@ Netlify only serves static websites, so it cannot run the Python API or MySQL. E
     └──────▶ Render   (FastAPI backend)       https://salesync-api.onrender.com
                 │
                 ├──▶ Aiven  (MySQL database)
-                └──▶ Brevo  (sends the emails)
+                └──▶ Gmail  (sends the emails over SMTP)
 ```
 
 | Service | What it runs | Plan | Config in this repo |
@@ -20,7 +20,7 @@ Netlify only serves static websites, so it cannot run the Python API or MySQL. E
 | Netlify | React frontend | Free | `netlify.toml` |
 | Render | FastAPI backend (Docker) | Free | `render.yaml` |
 | Aiven | MySQL 8 | Free | — |
-| Brevo | SMTP email | Free (300 emails/day) | — |
+| Gmail | SMTP email | Free (about 500 emails/day) | — |
 
 **Limits of the free plans:**
 - **The Render free backend sleeps** after about 15 minutes without traffic. The next visit wakes it, which takes about a minute; the sign-in page tells the user it's waking up.
@@ -31,7 +31,7 @@ You will collect several values along the way. Keep them in a note:
 | Value | From step |
 |---|---|
 | `DATABASE_URL` | 2 (Aiven) |
-| `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM` | 3 (Brevo) |
+| `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM` | 3 (Gmail) |
 | Render URL, e.g. `https://salesync-api.onrender.com` | 4 (Render) |
 | Netlify URL, e.g. `https://salesync.netlify.app` | 5 (Netlify) |
 
@@ -76,18 +76,25 @@ The tables are created automatically when the backend first starts. You don't ne
 
 ---
 
-## Step 3: Set up email (Brevo)
+## Step 3: Set up email (Gmail)
 
-1. Sign up at https://www.brevo.com and confirm your email address.
-2. **Verify a sender.** Open **Senders, Domains & Dedicated IPs** → **Senders** → **Add a sender**, enter the name `SaleSync` and an email address you own, then click the link Brevo emails to you. Emails can only be sent *from* a verified address.
-3. **Get the SMTP login.** Open **SMTP & API** → **SMTP** tab:
-   - **Login**: this is `SMTP_USER` (looks like `8a1b2c001@smtp-brevo.com`).
-   - Click **Generate a new SMTP key**: this is `SMTP_PASSWORD`. Copy it now; Brevo shows it only once.
-4. Your `SMTP_FROM` is `SaleSync <the-address-you-verified>`.
+The app sends email over SMTP, so an ordinary Gmail account works. It's free and allows about 500 emails a day. Emails are sent from your own Gmail address.
 
-The SMTP server and port (`smtp-relay.brevo.com`, `587`, TLS) are already set in `render.yaml`.
+1. **Turn on 2-Step Verification** for the Google account: https://myaccount.google.com → **Security** → **2-Step Verification**. Google requires this before it lets you create app passwords.
+2. **Create an app password:** go to https://myaccount.google.com/apppasswords, enter the name `SaleSync` and click **Create**. Google shows a 16-character password **once**. Copy it and remove the spaces.
+3. Your values for step 4:
 
-> New Brevo accounts are sometimes reviewed before they can send. If emails show as FAILED in the app's **Email log**, check your Brevo dashboard for an account-activation notice.
+   | Key | Value |
+   |---|---|
+   | `SMTP_USER` | your Gmail address, e.g. `you@gmail.com` |
+   | `SMTP_PASSWORD` | the 16-character app password, without spaces |
+   | `SMTP_FROM` | `SaleSync <you@gmail.com>` (the same Gmail address) |
+
+The server settings (`smtp.gmail.com`, port `587`, TLS) are already in `render.yaml`.
+
+> The app password gives full access to sending mail from that account. Enter it only in Render's dashboard, never in the repository. If it leaks, delete it at https://myaccount.google.com/apppasswords and create a new one.
+
+> **Using another provider?** Any SMTP service works (Brevo, Mailjet, your own domain's mail server). Change `SMTP_HOST`, `SMTP_PORT` and the three values above in Render → **Environment**.
 
 ---
 
@@ -203,7 +210,7 @@ git push origin main
 | First request is very slow | The Render free service was asleep. Wait up to a minute; later requests are fast. |
 | Render deploy fails: `Database not reachable` | Check the Aiven service is **Running**, that `DATABASE_URL` starts with `mysql+pymysql://`, the host and port are correct, special characters in the password are URL-encoded, and `DB_SSL` is `true`. |
 | Render logs: `Access denied for user` | The user or password in `DATABASE_URL` is wrong. Copy it again from Aiven. |
-| Emails show **FAILED** in Email log | Open the email in **Email log** to see the error. `Authentication failed` means a wrong `SMTP_USER` or `SMTP_PASSWORD` (generate a new SMTP key). `Sender not valid` means `SMTP_FROM` isn't a verified Brevo sender. Otherwise, check the Brevo account is activated. |
+| Emails show **FAILED** in Email log | Open the email in **Email log** to see the error. `Username and Password not accepted` means a wrong `SMTP_USER` or app password: create a new app password and check it has no spaces. A **timeout** or `Network is unreachable` means the host blocks outgoing email ports. Render's free plan may do this; orders and approvals still work, and email then needs an HTTPS email API or a paid Render plan. |
 | Netlify build: `VITE_API_URL is not set` | Add it under **Site configuration** → **Environment variables**, then trigger a new deploy. |
 | Changed `VITE_API_URL` but nothing changed | Netlify variables are built into the site; trigger a new deploy after changing them. |
 | `/api/health` works but every page in the app logs you out | `JWT_SECRET` changed, which signs everyone out. Sign in again. |

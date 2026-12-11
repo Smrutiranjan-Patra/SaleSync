@@ -40,9 +40,10 @@ services:
       - key: CURRENCY
         value: INR
 
-      # ---- Email (Brevo SMTP) ----
+      # ---- Email (Gmail SMTP with an app password) ----
+      # Any SMTP provider works: change SMTP_HOST / SMTP_PORT in the Render dashboard.
       - key: SMTP_HOST
-        value: smtp-relay.brevo.com
+        value: smtp.gmail.com
       - key: SMTP_PORT
         value: "587"
       - key: SMTP_USE_TLS
@@ -51,7 +52,8 @@ services:
         sync: false
       - key: SMTP_PASSWORD
         sync: false
-      # Must be a sender address verified in Brevo, e.g. SaleSync <you@yourdomain.com>
+      # SMTP_USER: your Gmail address. SMTP_PASSWORD: a Gmail app password (no spaces).
+      # SMTP_FROM: SaleSync <your Gmail address>
       - key: SMTP_FROM
         sync: false
 

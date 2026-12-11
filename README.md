@@ -6,7 +6,7 @@
 
 > **Installing or testing the app? Start with [SETUP.md](SETUP.md).** It's a step-by-step guide covering prerequisites, one-command setup, demo logins, a 3-minute test walkthrough, start/stop commands and troubleshooting.
 >
-> **Putting it online?** See [DEPLOY.md](DEPLOY.md) for the frontend on Netlify, the API on Render, MySQL on Aiven and email through Brevo.
+> **Putting it online?** See [DEPLOY.md](DEPLOY.md) for the frontend on Netlify, the API on Render, MySQL on Aiven and email through Gmail.
 
 ![Dashboard](docs/dashboard.png)
 
