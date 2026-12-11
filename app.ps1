@@ -1,4 +1,4 @@
-# Start, stop and inspect the Sales & Inventory services (Windows).
+# Start, stop and inspect the SaleSync services (Windows).
 # Run setup.ps1 once first.
 #
 #   powershell -ExecutionPolicy Bypass -File .\app.ps1 <command> [service]
@@ -24,6 +24,8 @@ Usage: .\app.ps1 <command> [service]
   test             Run the automated backend tests
   rebuild          Rebuild images after code changes, then start
   reset            Stop and DELETE all data, then start fresh with demo data
+
+Full guide: SETUP.md
 "@
 }
 

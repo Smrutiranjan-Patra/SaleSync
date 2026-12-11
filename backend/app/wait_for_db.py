@@ -7,10 +7,11 @@ import time
 from sqlalchemy import create_engine, text
 
 from app.core.config import settings
+from app.core.database import engine_options
 
 
 def wait(timeout: int = 120) -> None:
-    engine = create_engine(settings.database_url, pool_pre_ping=True)
+    engine = create_engine(settings.database_url, **engine_options())
     deadline = time.monotonic() + timeout
     while True:
         try:

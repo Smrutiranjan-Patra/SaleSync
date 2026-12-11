@@ -18,6 +18,6 @@ USER appuser
 
 EXPOSE 8000
 HEALTHCHECK --interval=10s --timeout=3s --start-period=30s --retries=5 \
-    CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"
+    CMD python -c "import urllib.request; import os; urllib.request.urlopen('http://localhost:%s/api/health' % os.environ.get('PORT', '8000'))"
 
 CMD ["./entrypoint.sh"]

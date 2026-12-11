@@ -17,7 +17,7 @@ export default function Emails() {
     refetchInterval: 15000,
   });
   const { data: config } = useQuery({ queryKey: ['config'], queryFn: () => fetcher('/config'), staleTime: Infinity });
-  const mailpit = config?.mail_ui_url || `${window.location.protocol}//${window.location.hostname}:8025`;
+  const mailpit = config?.mail_ui_url;
 
   return (
     <div className="page">
@@ -25,11 +25,17 @@ export default function Emails() {
         <div>
           <h1>Email log</h1>
           <p className="muted">
-            Every notification the system sent. In the Docker setup, mail is delivered to the{' '}
-            <a href={mailpit} target="_blank" rel="noreferrer">
-              Mailpit inbox
-            </a>
-            .
+            Every notification the system sent, and whether it was delivered.
+            {mailpit && (
+              <>
+                {' '}
+                Test emails are delivered to the{' '}
+                <a href={mailpit} target="_blank" rel="noreferrer">
+                  Mailpit inbox
+                </a>
+                .
+              </>
+            )}
           </p>
         </div>
       </div>

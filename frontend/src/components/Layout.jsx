@@ -30,8 +30,8 @@ export default function Layout() {
         <div className="brand">
           <span className="brand-mark">▲</span>
           <div>
-            <div className="brand-name">Sales & Inventory</div>
-            <div className="brand-sub">Management System</div>
+            <div className="brand-name">SaleSync</div>
+            <div className="brand-sub">Sales & Inventory</div>
           </div>
         </div>
         <nav>

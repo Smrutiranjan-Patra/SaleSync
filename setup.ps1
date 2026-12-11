@@ -1,4 +1,4 @@
-# One-time setup for the Sales & Inventory Management System (Windows).
+# One-time setup for SaleSync (Windows).
 #
 #   powershell -ExecutionPolicy Bypass -File .\setup.ps1
 #   powershell -ExecutionPolicy Bypass -File .\setup.ps1 -WithTests
@@ -13,7 +13,7 @@ Set-Location -Path $PSScriptRoot
 function Step($m) { Write-Host ""; Write-Host "==> $m" -ForegroundColor Cyan }
 function Ok($m)   { Write-Host "  [ok] $m" -ForegroundColor Green }
 function Warn($m) { Write-Host "  [!] $m" -ForegroundColor Yellow }
-function Fail($m) { Write-Host "  [x] $m" -ForegroundColor Red; exit 1 }
+function Fail($m) { Write-Host "  [x] $m" -ForegroundColor Red; Write-Host "  See SETUP.md, section 7 (Troubleshooting)."; exit 1 }
 
 function Test-Cmd($name) { [bool](Get-Command $name -ErrorAction SilentlyContinue) }
 function Test-DockerRunning { docker info *> $null; return ($LASTEXITCODE -eq 0) }
@@ -148,4 +148,5 @@ Write-Host @"
     Sales     sales@example.com     Sales@123
 
   Start / stop later with:  .\app.ps1 start | stop | restart | status | logs | test
+  Test walkthrough & help:  SETUP.md
 "@

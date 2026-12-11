@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# One-time setup for the Sales & Inventory Management System (macOS / Linux).
+# One-time setup for SaleSync (macOS / Linux).
 #
 #   ./setup.sh               check prerequisites, configure, build and start
 #   ./setup.sh --with-tests  also run the automated test suite at the end
@@ -23,7 +23,7 @@ if [ -t 1 ]; then B=$'\e[1m'; G=$'\e[32m'; Y=$'\e[33m'; R=$'\e[31m'; N=$'\e[0m';
 step() { echo; echo "${B}==> $*${N}"; }
 ok()   { echo "  ${G}✔${N} $*"; }
 warn() { echo "  ${Y}!${N} $*"; }
-fail() { echo "  ${R}✘ $*${N}" >&2; exit 1; }
+fail() { echo "  ${R}✘ $*${N}" >&2; echo "  See SETUP.md, section 7 (Troubleshooting)." >&2; exit 1; }
 ask()  { local reply; read -r -p "  $1 [y/N] " reply || true; [[ "$reply" =~ ^[Yy]$ ]]; }
 
 OS="$(uname -s)"
@@ -182,4 +182,5 @@ ${G}${B}Setup complete.${N}
     Sales     sales@example.com     Sales@123
 
   Start / stop later with:  ./app.sh start | stop | restart | status | logs | test
+  Test walkthrough & help:  SETUP.md
 EOF

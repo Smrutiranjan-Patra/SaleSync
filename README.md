@@ -1,8 +1,12 @@
-# Sales & Inventory Management System
+# SaleSync
 
-A web app for managing products, customers, sales orders and stock, with a manager approval workflow and email notifications.
+**Sales & inventory, always in sync.** A web app for managing products, customers, sales orders and stock, with a manager approval workflow and email notifications.
 
 **Stack:** React 19 (Vite) · FastAPI · Python 3.12 · SQLAlchemy 2 · Alembic · MySQL 8.4 · Docker Compose
+
+> **Installing or testing the app? Start with [SETUP.md](SETUP.md).** It's a step-by-step guide covering prerequisites, one-command setup, demo logins, a 3-minute test walkthrough, start/stop commands and troubleshooting.
+>
+> **Putting it online?** See [DEPLOY.md](DEPLOY.md) for the frontend on Netlify, the API on Render, MySQL on Aiven and email through Brevo.
 
 ![Dashboard](docs/dashboard.png)
 

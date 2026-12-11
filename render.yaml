@@ -1,0 +1,66 @@
+# Render Blueprint for the SaleSync API (FastAPI), built from backend/Dockerfile.
+# Render → New → Blueprint → pick this repository. Values marked `sync: false`
+# are asked for when the Blueprint is created. See DEPLOY.md for every step.
+
+services:
+  - type: web
+    name: salesync-api
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      # ---- Database (Aiven MySQL) ----
+      # Format: mysql+pymysql://USER:PASSWORD@HOST:PORT/defaultdb
+      - key: DATABASE_URL
+        sync: false
+      - key: DB_SSL
+        value: "true"
+
+      # ---- Security ----
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "480"
+
+      # ---- Browser access ----
+      # Your Netlify URL(s), comma-separated, e.g. https://salesync.netlify.app
+      - key: CORS_ORIGINS
+        sync: false
+      # Used for links inside emails; normally the same Netlify URL.
+      - key: FRONTEND_URL
+        sync: false
+
+      # ---- Business rules ----
+      - key: APPROVAL_THRESHOLD
+        value: "50000"
+      - key: CURRENCY
+        value: INR
+
+      # ---- Email (Brevo SMTP) ----
+      - key: SMTP_HOST
+        value: smtp-relay.brevo.com
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_USE_TLS
+        value: "true"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false
+      # Must be a sender address verified in Brevo, e.g. SaleSync <you@yourdomain.com>
+      - key: SMTP_FROM
+        sync: false
+
+      # ---- Initial data ----
+      # "true" loads demo users with published passwords (fine for a demo).
+      # For real use set "false" and fill INITIAL_ADMIN_EMAIL / INITIAL_ADMIN_PASSWORD.
+      - key: SEED_DEMO_DATA
+        value: "true"
+      - key: INITIAL_ADMIN_EMAIL
+        sync: false
+      - key: INITIAL_ADMIN_PASSWORD
+        sync: false

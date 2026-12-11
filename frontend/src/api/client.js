@@ -1,8 +1,13 @@
 import axios from 'axios';
 
-export const TOKEN_KEY = 'sims_token';
+export const TOKEN_KEY = 'salesync_token';
 
-export const api = axios.create({ baseURL: '/api/v1', timeout: 20000 });
+// Locally (Docker or `npm run dev`) the API is on the same origin under /api.
+// In production on Netlify, VITE_API_URL points to the backend, e.g. https://salesync-api.onrender.com
+const API_ORIGIN = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
+
+// A free-tier backend can take up to a minute to wake from sleep, so allow for it.
+export const api = axios.create({ baseURL: `${API_ORIGIN}/api/v1`, timeout: 75000 });
 
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem(TOKEN_KEY);

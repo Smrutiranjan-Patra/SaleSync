@@ -1,0 +1,33 @@
+# Netlify hosts the React frontend only. The FastAPI backend runs on Render
+# (see render.yaml) and the frontend calls it at VITE_API_URL.
+#
+# Required environment variable in Netlify (Site configuration → Environment variables):
+#   VITE_API_URL = https://<your-render-service>.onrender.com
+# Optional:
+#   VITE_SHOW_DEMO_ACCOUNTS = false   hides the demo logins on the sign-in page
+
+[build]
+  base = "frontend"
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Single-page app: every unknown path loads index.html and React Router handles it.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

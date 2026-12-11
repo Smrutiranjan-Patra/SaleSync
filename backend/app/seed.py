@@ -4,6 +4,7 @@ from decimal import Decimal
 
 from sqlalchemy import select
 
+from app.core.config import settings
 from app.core.database import SessionLocal
 from app.core.security import hash_password
 from app.models import Customer, MovementType, Product, Role, StockMovement, User
@@ -43,6 +44,10 @@ def seed() -> None:
             print("Seed skipped: data already present.")
             return
 
+        if not settings.seed_demo_data:
+            _seed_initial_admin(db)
+            return
+
         users = [
             User(email=email, full_name=name, hashed_password=hash_password(pw), role=role)
             for email, name, pw, role in USERS
@@ -68,7 +73,20 @@ def seed() -> None:
 
         db.add_all(Customer(name=n, email=e, phone=p, address=a) for n, e, p, a in CUSTOMERS)
         db.commit()
-        print(f"Seeded {len(USERS)} users, {len(PRODUCTS)} products, {len(CUSTOMERS)} customers.")
+        print(f"Seeded demo data: {len(USERS)} users, {len(PRODUCTS)} products, {len(CUSTOMERS)} customers.")
+
+
+def _seed_initial_admin(db) -> None:
+    email, password = settings.initial_admin_email.strip().lower(), settings.initial_admin_password
+    if not email or len(password) < 8:
+        print(
+            "Demo data is off and no initial admin is configured. Set INITIAL_ADMIN_EMAIL and "
+            "INITIAL_ADMIN_PASSWORD (8+ characters) to create the first admin account."
+        )
+        return
+    db.add(User(email=email, full_name="Administrator", hashed_password=hash_password(password), role=Role.admin))
+    db.commit()
+    print(f"Created initial admin {email}.")
 
 
 if __name__ == "__main__":

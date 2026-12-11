@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Start, stop and inspect the Sales & Inventory services (macOS / Linux).
+# Start, stop and inspect the SaleSync services (macOS / Linux).
 # Run ./setup.sh once first.
 
 set -euo pipefail
@@ -18,6 +18,7 @@ Usage: ./app.sh <command> [service]
   rebuild          Rebuild images after code changes, then start
   reset            Stop and DELETE all data, then start fresh with demo data
 
+Full guide: SETUP.md
 EOF
 }
 

@@ -72,7 +72,7 @@ def notify_approval_required(order_id: int) -> None:
             # Fall back to admins so a request is never left without a reviewer.
             managers = db.scalars(select(User).where(User.role == Role.admin, User.is_active.is_(True))).all()
 
-        subject = f"Approval required: order {order.order_number} ({_money(order.total_amount)})"
+        subject = f"[SaleSync] Approval required: order {order.order_number} ({_money(order.total_amount)})"
         body_template = (
             "Hello {name},\n\n"
             f"{order.created_by.full_name} created sales order {order.order_number} for "
@@ -81,7 +81,7 @@ def notify_approval_required(order_id: int) -> None:
             f"Items:\n{_order_lines(order)}\n\n"
             f"Notes: {order.notes or '-'}\n\n"
             f"Review it here: {_order_link(order)}\n\n"
-            "The stock for this order is reserved until it is approved, rejected or cancelled.\n"
+            "The stock for this order is reserved until it is approved, rejected or cancelled.\n\n— SaleSync\n"
         )
         recipients = [(m.email, m.full_name) for m in managers if m.id != order.created_by_id]
 
@@ -96,7 +96,7 @@ def notify_decision(order_id: int) -> None:
             return
         approval = order.approval
         decision = approval.status.value.lower()
-        subject = f"Order {order.order_number} was {decision}"
+        subject = f"[SaleSync] Order {order.order_number} was {decision}"
         body = (
             f"Hello {order.created_by.full_name},\n\n"
             f"Your sales order {order.order_number} for {order.customer.name} "
@@ -109,7 +109,7 @@ def notify_decision(order_id: int) -> None:
                 if order.status.value == "COMPLETED"
                 else "The reserved stock has been released.\n"
             )
-            + f"\nView the order: {_order_link(order)}\n"
+            + f"\nView the order: {_order_link(order)}\n\n— SaleSync\n"
         )
         recipient = order.created_by.email
 
