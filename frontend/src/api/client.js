@@ -20,11 +20,17 @@ export function setUnauthorizedHandler(handler) {
   onUnauthorized = handler;
 }
 
+let onExpired = () => {};
+export function setExpiredHandler(handler) {
+  onExpired = handler;
+}
+
 api.interceptors.response.use(
   (response) => response,
   (error) => {
     const isLogin = error.config?.url?.endsWith('/auth/login');
-    if (error.response?.status === 401 && !isLogin) onUnauthorized();
+    if (error.response?.status === 410 && error.response.data?.code === 'app_expired') onExpired();
+    else if (error.response?.status === 401 && !isLogin) onUnauthorized();
     return Promise.reject(error);
   },
 );

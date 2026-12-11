@@ -26,6 +26,13 @@ def me(user: CurrentUser):
     return user
 
 
+@router.get("/status")
+def status():
+    """Public: lets the website show an "expired" page before anyone signs in."""
+    expires = settings.expires_at_utc
+    return {"expired": settings.is_expired(), "expires_at": expires.isoformat() if expires else None}
+
+
 @router.get("/config", response_model=AppConfigOut)
 def app_config(_: CurrentUser):
     return AppConfigOut(

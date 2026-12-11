@@ -120,3 +120,21 @@ def test_delete_product_used_in_orders_deactivates(client, data):
     res = client.delete(f"/api/v1/products/{data['cheap_id']}", headers=auth(client, "manager"))
     assert res.status_code == 200
     assert get_product(data["cheap_id"]).is_active is False
+
+
+def test_expired_deployment_blocks_api(client, data, monkeypatch):
+    from datetime import datetime
+
+    from app.core.config import settings
+
+    assert client.get("/api/v1/status").json() == {"expired": False, "expires_at": None}
+
+    monkeypatch.setattr(settings, "app_expires_at", datetime(2000, 1, 1))
+    res = client.post("/api/v1/auth/login", json={"email": "sales@test.com", "password": "Password@1"})
+    assert res.status_code == 410
+    assert res.json()["code"] == "app_expired"
+    assert client.get("/api/health").status_code == 200
+    assert client.get("/api/v1/status").json()["expired"] is True
+
+    monkeypatch.setattr(settings, "app_expires_at", datetime(2999, 1, 1))
+    assert client.post("/api/v1/auth/login", json={"email": "sales@test.com", "password": "Password@1"}).status_code == 200

@@ -57,6 +57,12 @@ services:
       - key: SMTP_FROM
         sync: false
 
+      # ---- Demo expiry ----
+      # After this moment the API answers 410 and the website shows "This demo has ended".
+      # Change or clear it in the Render dashboard to extend or remove the expiry.
+      - key: APP_EXPIRES_AT
+        value: "2027-01-15T00:00:00+05:30"
+
       # ---- Initial data ----
       # "true" loads demo users with published passwords (fine for a demo).
       # For real use set "false" and fill INITIAL_ADMIN_EMAIL / INITIAL_ADMIN_PASSWORD.

@@ -1,6 +1,8 @@
+from datetime import datetime, timezone
 from decimal import Decimal
 from functools import lru_cache
 
+from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -44,6 +46,28 @@ class Settings(BaseSettings):
     seed_demo_data: bool = True
     initial_admin_email: str = ""
     initial_admin_password: str = ""
+
+    # Optional end date for a demo deployment. From this moment the API answers
+    # 410 Gone (except health/status) and the website shows an "expired" page.
+    # "2027-01-15" means midnight UTC; add an offset for local time,
+    # e.g. "2027-01-15T00:00:00+05:30" for midnight in India. Empty = never expires.
+    app_expires_at: datetime | None = None
+
+    @field_validator("app_expires_at", mode="before")
+    @classmethod
+    def _blank_is_none(cls, v):
+        return None if isinstance(v, str) and not v.strip() else v
+
+    @property
+    def expires_at_utc(self) -> datetime | None:
+        if self.app_expires_at is None:
+            return None
+        dt = self.app_expires_at
+        return dt.astimezone(timezone.utc) if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+
+    def is_expired(self, now: datetime | None = None) -> bool:
+        expires = self.expires_at_utc
+        return expires is not None and (now or datetime.now(timezone.utc)) >= expires
 
     @property
     def cors_origin_list(self) -> list[str]:

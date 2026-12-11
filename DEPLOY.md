@@ -190,6 +190,27 @@ Seeding only runs when the database has no users. If you already deployed with d
 
 ---
 
+## Automatic expiry
+
+The deployment can switch itself off on a chosen date. This is set with `APP_EXPIRES_AT` in Render (**salesync-api** → **Environment**); `render.yaml` sets it to `2027-01-15T00:00:00+05:30`, midnight India time on 15 January 2027.
+
+From that moment:
+- The website shows **"This demo has ended"** instead of the sign-in page.
+- Every API request answers `410 Gone` with code `app_expired`. Only `/api/health` (so Render keeps the service running normally) and `/api/v1/status` still respond.
+- **Nothing is deleted.** All data stays in the database.
+
+| To… | Do this in Render → Environment |
+|---|---|
+| Extend the demo | Change `APP_EXPIRES_AT` to a later date |
+| Remove the expiry | Delete `APP_EXPIRES_AT` (or leave it empty) |
+| End it now | Set it to the current date and time |
+
+Saving the change redeploys the backend; the website follows automatically. Write dates as `YYYY-MM-DDTHH:MM:SS+05:30` for Indian time. A plain date such as `2027-01-15` means midnight UTC (5:30 AM in India).
+
+The services themselves keep running after expiry. That costs nothing on the free plans. To shut them down completely, suspend the Render service and power off the Aiven database from their dashboards.
+
+---
+
 ## Updating the live app
 
 Push to `main`. Render and Netlify both rebuild and deploy automatically. Database migrations run on every backend start, so schema changes are applied for you.

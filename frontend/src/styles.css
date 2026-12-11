@@ -279,6 +279,7 @@ input[readonly] { background: var(--neutral-soft); }
 }
 .login-card { background: white; border-radius: 14px; padding: 28px; width: 100%; max-width: 410px; box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35); }
 .login-card .brand { padding: 0 0 22px; }
+.expired-card h1 { margin: 4px 0 10px; }
 .slow-hint { margin-top: 12px; text-align: center; }
 
 /* ---------- Responsive ---------- */
