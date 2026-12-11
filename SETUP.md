@@ -94,7 +94,7 @@ Running the setup again is always safe: it keeps your settings and data.
 
 ### Demo accounts
 
-The login page shows these accounts; click one to fill in the form.
+Sign in with one of these accounts:
 
 | Role | Email | Password | What they can do |
 |---|---|---|---|

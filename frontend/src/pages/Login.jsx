@@ -11,14 +11,6 @@ const schema = z.object({
   password: z.string().min(1, 'Password is required'),
 });
 
-const SHOW_DEMO = import.meta.env.VITE_SHOW_DEMO_ACCOUNTS !== 'false';
-
-const DEMO = [
-  { role: 'Admin', email: 'admin@example.com', password: 'Admin@123' },
-  { role: 'Manager', email: 'manager@example.com', password: 'Manager@123' },
-  { role: 'Sales', email: 'sales@example.com', password: 'Sales@123' },
-];
-
 export default function Login() {
   const { user, login } = useAuth();
   const navigate = useNavigate();
@@ -27,7 +19,6 @@ export default function Login() {
   const {
     register,
     handleSubmit,
-    setValue,
     formState: { errors, isSubmitting },
   } = useForm({ resolver: zodResolver(schema), defaultValues: { email: '', password: '' } });
 
@@ -79,27 +70,6 @@ export default function Login() {
             </p>
           )}
         </form>
-
-        {SHOW_DEMO && (
-          <div className="demo-accounts">
-            <div className="muted small">Demo accounts (click to fill)</div>
-            {DEMO.map((d) => (
-              <button
-                key={d.email}
-                type="button"
-                className="demo-account"
-                onClick={() => {
-                  setValue('email', d.email, { shouldValidate: true });
-                  setValue('password', d.password, { shouldValidate: true });
-                }}
-              >
-                <strong>{d.role}</strong>
-                <span>{d.email}</span>
-                <code>{d.password}</code>
-              </button>
-            ))}
-          </div>
-        )}
       </div>
     </div>
   );

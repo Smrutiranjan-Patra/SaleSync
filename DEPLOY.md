@@ -139,7 +139,6 @@ The server settings (`smtp.gmail.com`, port `587`, TLS) are already in `render.y
    | Key | Value |
    |---|---|
    | `VITE_API_URL` | Your Render URL from step 4, e.g. `https://salesync-api.onrender.com` (no trailing slash, no `/api`) |
-   | `VITE_SHOW_DEMO_ACCOUNTS` | *(optional)* `false` to hide the demo logins on the sign-in page |
 
 5. Click **Deploy**. It takes 1–2 minutes.
 6. *(Optional)* Give the site a nicer address: **Site configuration** → **Change site name** → `salesync` (if available) gives `https://salesync.netlify.app`.
@@ -186,7 +185,6 @@ With `SEED_DEMO_DATA=true` (the default in `render.yaml`), the first start creat
 For real use, **before the first deploy**:
 - Set `SEED_DEMO_DATA` to `false`.
 - Set `INITIAL_ADMIN_EMAIL` and `INITIAL_ADMIN_PASSWORD` (8+ characters). Only this admin is created; it can then add the other users from the **Users** page.
-- Set `VITE_SHOW_DEMO_ACCOUNTS=false` in Netlify.
 
 Seeding only runs when the database has no users. If you already deployed with demo data, either deactivate the demo users from **Users** (as an admin you created), or start over with an empty database: in Aiven, open the `defaultdb` database and delete all its tables, then redeploy on Render.
 
